@@ -1,6 +1,7 @@
 # PATH
 path+=($HOME/.local/bin)
 path+=($HOME/.pixi/bin)
+path+=($HOME/.opencode/bin)
 
 # History & Navigation
 HISTFILE=~/.zsh_history
@@ -51,5 +52,3 @@ export SQUEUE_FORMAT="%.18i %.9P %.20j %.8u %.2t %.10M %.6D %R"
 
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-# opencode
-export PATH=/Users/rost/.opencode/bin:$PATH
