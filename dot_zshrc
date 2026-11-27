@@ -15,6 +15,11 @@ setopt HIST_IGNORE_DUPS
 alias l='ls -lah'
 alias ls='ls --color=auto'
 
+# ls colors from ~/.dircolors (managed by chezmoi)
+if command -v dircolors >/dev/null; then
+  if [[ -f ~/.dircolors ]]; then eval "$(dircolors -b ~/.dircolors)"; else eval "$(dircolors -b)"; fi
+fi
+
 # fuzzy ctrl r
 source <(fzf --zsh)
 
