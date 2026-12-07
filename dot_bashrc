@@ -17,7 +17,11 @@ if command -v dircolors >/dev/null; then
   if [[ -f ~/.dircolors ]]; then eval "$(dircolors -b ~/.dircolors)"; fi
   # LS_COLORS stays empty when dircolors does not know $TERM (xterm-ghostty, tmux-256color) or cannot parse
   # ~/.dircolors (old coreutils, CentOS 7): use the built-in defaults, as for xterm-256color
-  [[ -z "$LS_COLORS" ]] && eval "$(TERM=xterm-256color dircolors -b)"
+  if [[ -z "$LS_COLORS" ]]; then
+    eval "$(TERM=xterm-256color dircolors -b)"
+    # other-writable directories: black on green (the default, blue on green, is unreadable)
+    LS_COLORS="${LS_COLORS//:ow=34;42:/:ow=30;42:}"
+  fi
 fi
 
 [[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
