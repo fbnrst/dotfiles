@@ -15,8 +15,9 @@ alias ls='ls --color=auto'
 alias l='ls -lah'
 if command -v dircolors >/dev/null; then
   if [[ -f ~/.dircolors ]]; then eval "$(dircolors -b ~/.dircolors)"; fi
-  # old coreutils (CentOS 7) cannot parse ~/.dircolors and leave LS_COLORS empty: use the built-in defaults
-  [[ -z "$LS_COLORS" ]] && eval "$(dircolors -b)"
+  # LS_COLORS stays empty when dircolors does not know $TERM (xterm-ghostty, tmux-256color) or cannot parse
+  # ~/.dircolors (old coreutils, CentOS 7): use the built-in defaults, as for xterm-256color
+  [[ -z "$LS_COLORS" ]] && eval "$(TERM=xterm-256color dircolors -b)"
 fi
 
 [[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
