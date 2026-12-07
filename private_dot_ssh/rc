@@ -1,5 +1,8 @@
 # fix ssh-agent in tmux
 # see https://werat.dev/blog/happy-ssh-agent-forwarding/
-if [ ! -S ~/.ssh/ssh_auth_sock ] && [ -S "$SSH_AUTH_SOCK" ]; then
-    ln -sf $SSH_AUTH_SOCK ~/.ssh/ssh_auth_sock
+# Relink if the link is dead, or on interactive logins (SSH_TTY set), so that
+# short-lived non-interactive logins (scp, ssh host cmd) cannot claim the link
+# and leave it dangling.
+if [ -S "$SSH_AUTH_SOCK" ] && { [ ! -S ~/.ssh/ssh_auth_sock ] || [ -n "$SSH_TTY" ]; }; then
+    ln -sf "$SSH_AUTH_SOCK" ~/.ssh/ssh_auth_sock
 fi
