@@ -12,8 +12,11 @@ eval "$(zoxide init bash)"
 
 # ls colors from ~/.dircolors (managed by chezmoi)
 alias ls='ls --color=auto'
+alias l='ls -lah'
 if command -v dircolors >/dev/null; then
-  if [[ -f ~/.dircolors ]]; then eval "$(dircolors -b ~/.dircolors)"; else eval "$(dircolors -b)"; fi
+  if [[ -f ~/.dircolors ]]; then eval "$(dircolors -b ~/.dircolors)"; fi
+  # old coreutils (CentOS 7) cannot parse ~/.dircolors and leave LS_COLORS empty: use the built-in defaults
+  [[ -z "$LS_COLORS" ]] && eval "$(dircolors -b)"
 fi
 
 [[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
