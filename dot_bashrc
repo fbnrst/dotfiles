@@ -19,8 +19,10 @@ if command -v dircolors >/dev/null; then
   # ~/.dircolors (old coreutils, CentOS 7): use the built-in defaults, as for xterm-256color
   if [[ -z "$LS_COLORS" ]]; then
     eval "$(TERM=xterm-256color dircolors -b)"
-    # other-writable directories: black on green (the default, blue on green, is unreadable)
-    LS_COLORS="${LS_COLORS//:ow=34;42:/:ow=30;42:}"
+    # other-writable (ow) and sticky other-writable (tw) directories: black on amber / light green, fixed 256-color
+    # values (the defaults, blue or black on the theme's dark green, are unreadable)
+    LS_COLORS="${LS_COLORS//:ow=34;42:/:ow=38;5;16;48;5;215:}"
+    LS_COLORS="${LS_COLORS//:tw=30;42:/:tw=38;5;16;48;5;114:}"
   fi
 fi
 
